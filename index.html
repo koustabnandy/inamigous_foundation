@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+  ================================================================
+    InAmigos Foundation — Awareness Webpage
+    File        : index.html
+    Description : HTML structure only. All styles → styles.css
+                  All images, data & JS logic → images.js
+    Author      : InAmigos Foundation Intern Project
+    Website     : https://www.inamigosfoundation.org.in
+  ================================================================
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="InAmigos Foundation – Empowering lives across India through education, food relief, women empowerment, animal welfare and environmental conservation." />
+  <meta name="keywords" content="InAmigos, NGO, India, Volunteer, Donate, Education, Women Empowerment" />
+  <meta property="og:title" content="InAmigos Foundation" />
+  <meta property="og:description" content="Empowering Lives, Spreading Compassion across 28 Indian states." />
+
+  <title>InAmigos Foundation – Empowering Lives, Spreading Compassion</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ★ STYLESHEET (Section 1 — Visual Design) -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════
+       UTILITY OVERLAYS
+  ════════════════════════════════════════════════ -->
+
+  <!-- Back-to-Top Button -->
+  <button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" aria-label="Close lightbox">✕</button>
+    <img id="lb-img" src="" alt="Gallery image" />
+  </div>
+
+  <!-- Mobile Full-Screen Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-btn" onclick="toggleMenu()" aria-label="Close menu">✕</button>
+    <a href="#about"     onclick="toggleMenu()">About Us</a>
+    <a href="#projects"  onclick="toggleMenu()">Our Projects</a>
+    <a href="#impact"    onclick="toggleMenu()">Impact</a>
+    <a href="#events"    onclick="toggleMenu()">Events</a>
+    <a href="#gallery"   onclick="toggleMenu()">Gallery</a>
+    <a href="#volunteer" onclick="toggleMenu()">Volunteer</a>
+    <a href="#contact"   onclick="toggleMenu()">Contact</a>
+    <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="mobile-donate">💛 Donate Now</a>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════════ -->
+  <nav id="mainNav" role="navigation" aria-label="Main navigation">
+    <a href="#home" class="nav-logo">
+      <img id="site-logo" class="nav-logo-img" src="" alt="InAmigos Foundation Logo" />
+      <span class="nav-brand">In<span>Amigos</span></span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#volunteer">Volunteer</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="https://rzp.io/l/kWQ87HP" target="_blank" class="nav-donate">💛 Donate</a>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ════════════════════════════════════════════════
+       TICKER — Announcement Bar
+  ════════════════════════════════════════════════ -->
+  <div class="ticker" style="margin-top:62px">
+    <div class="ticker-inner" id="tickerInner">
+      <!-- Populated dynamically by images.js -->
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════════════
+       HERO SECTION
+  ════════════════════════════════════════════════ -->
+  <section class="hero" id="home" aria-label="Hero banner">
+    <div class="hero-pattern"   aria-hidden="true"></div>
+    <div class="hero-circle1"   aria-hidden="true"></div>
+    <div class="hero-circle2"   aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <!-- Left: Headline & CTAs -->
+      <div class="hero-content">
+        <div class="hero-tag">🌿 #InAmigos · Est. September 23, 2020</div>
+        <h1>Empowering Lives,<br /><em>Spreading</em><br />Compassion</h1>
+        <p class="hero-desc">
+          InAmigos Foundation is a Section 8 registered non-profit working across 28 Indian states —
+          driving education, food relief, women empowerment, animal welfare, and environmental conservation.
+        </p>
+        <div class="hero-btns">
+          <a href="https://forms.gle/AB4c1hLaDDmtrKGU7" target="_blank" class="btn-white">🤝 Become a Volunteer</a>
+          <a href="#projects" class="btn-ghost">Explore Our Work ↓</a>
+        </div>
+      </div>
+
+      <!-- Right: Stat Cards -->
+      <div class="hero-stats-grid" aria-label="Key statistics">
+        <div class="hero-stat"><span class="hero-stat-num">200+</span><span class="hero-stat-label">Volunteers</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">28</span><span class="hero-stat-label">States</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">50K+</span><span class="hero-stat-label">Beneficiaries</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">6</span><span class="hero-stat-label">Projects</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       ABOUT SECTION
+  ════════════════════════════════════════════════ -->
+  <section class="about-section" id="about" aria-label="About InAmigos Foundation">
+    <div class="container">
+      <p class="sec-label fade-up">Who We Are</p>
+      <div class="about-grid">
+
+        <!-- Photo Column -->
+        <div class="about-img-wrap fade-up">
+          <!-- ★ IMAGE SOURCE → images.js (ABOUT_IMAGE) -->
+          <img id="about-img" src="" alt="InAmigos Foundation volunteers" />
+          <div class="about-img-badge">
+            <div class="badge-ico">🏅</div>
+            <div class="badge-text">
+              <strong>ISO 9001:2015</strong>
+              <span>IAF Certified Quality</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Column -->
+        <div class="about-text fade-up">
+          <p class="sec-label">Who We Are</p>
+          <h2 class="sec-title">A Foundation Built on<br />Friendship &amp; Purpose</h2>
+          <p>
+            Founded on <strong>September 23, 2020</strong> by <strong>Mr. Govind Shukla</strong>,
+            InAmigos Foundation is a Central Government licensed Section 8 non-profit headquartered
+            in Bilaspur, Chhattisgarh, operating across India.
+          </p>
+          <p>
+            We hold <strong>80G &amp; 12A certifications</strong> ensuring full transparency and
+            tax-exempt benefits for donors. Our <strong>CSR-1 registration</strong> enables corporate
+            partnerships, and our <strong>NITI Aayog registration</strong> aligns our work with
+            national development goals.
+          </p>
+          <p>
+            With over <strong>200 dedicated volunteers</strong> spanning 28 states, we address critical
+            societal needs through six focused projects.
+          </p>
+          <div class="cert-row">
+            <span class="cert-chip">Section 8 NGO</span>
+            <span class="cert-chip">80G &amp; 12A</span>
+            <span class="cert-chip">CSR-1</span>
+            <span class="cert-chip">NITI Aayog</span>
+            <span class="cert-chip">ISO 9001:2015</span>
+          </div>
+          <div class="about-founder">
+            <div class="founder-avatar">👨‍💼</div>
+            <div class="founder-info">
+              <strong>Mr. Govind Shukla</strong>
+              <span>Founder &amp; CEO, InAmigos Foundation</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       PROJECTS SECTION
+  ════════════════════════════════════════════════ -->
+  <section class="projects-section" id="projects" aria-label="Our projects">
+    <div class="container">
+      <div class="projects-head fade-up">
+        <div>
+          <p class="sec-label">Our Initiatives</p>
+          <h2 class="sec-title">Six Pillars of Change</h2>
+          <p class="sec-sub">Each project targets a critical social need, driven by dedicated volunteers and compassionate community action.</p>
+        </div>
+        <a href="https://www.inamigosfoundation.org.in/causes" target="_blank" class="btn-light-green">View All Causes →</a>
+      </div>
+
+      <!-- ★ PROJECT CARDS → populated by images.js (PROJECTS array) -->
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       IMPACT / COUNTERS SECTION
+  ════════════════════════════════════════════════ -->
+  <section class="impact-section" id="impact" aria-label="Impact statistics">
+    <div class="container">
+      <p class="sec-label fade-up">Our Reach</p>
+      <h2 class="sec-title fade-up">Numbers That Tell a Story</h2>
+      <p class="sec-sub fade-up">Every figure represents a life touched, a community strengthened, and a future brightened.</p>
+
+      <!-- ★ COUNTER CARDS → populated by images.js (IMPACT_STATS array) -->
+      <div class="impact-grid" id="impactGrid"></div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       EVENTS SECTION
+  ════════════════════════════════════════════════ -->
+  <section class="events-section" id="events" aria-label="Events and campaigns">
+    <div class="container">
+      <p class="sec-label fade-up">What We Do</p>
+      <h2 class="sec-title fade-up">Events &amp; Campaigns</h2>
+      <p class="sec-sub fade-up">From global observances to local drives — we turn awareness into action.</p>
+
+      <!-- Filter Buttons -->
+      <div class="events-filters fade-up" role="group" aria-label="Filter events by category">
+        <button class="filter-btn active" onclick="filterEvents('all', this)">All</button>
+        <button class="filter-btn"        onclick="filterEvents('community', this)">Community</button>
+        <button class="filter-btn"        onclick="filterEvents('education', this)">Education</button>
+      </div>
+
+      <!-- ★ EVENT CARDS → populated by images.js (EVENTS array) -->
+      <div class="events-grid" id="eventsGrid"></div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       GALLERY SECTION
+  ════════════════════════════════════════════════ -->
+  <section class="gallery-section" id="gallery" aria-label="Photo gallery">
+    <div class="container">
+      <p class="sec-label fade-up">Our Gallery</p>
+      <h2 class="sec-title fade-up">Moments of Impact</h2>
+      <p class="sec-sub fade-up">A glimpse into the lives we touch and the communities we serve across India.</p>
+
+      <!-- ★ GALLERY ITEMS → populated by images.js (GALLERY array) -->
+      <div class="gallery-grid" id="galleryGrid"></div>
+
+      <div class="gallery-cta">
+        <a href="https://www.inamigosfoundation.org.in/gallery" target="_blank" class="btn-light-green">View Full Gallery →</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       VOLUNTEER / FORM SECTION
+  ════════════════════════════════════════════════ -->
+  <section class="volunteer-section" id="volunteer" aria-label="Volunteer with us">
+    <div class="container">
+      <p class="sec-label fade-up">Get Involved</p>
+      <h2 class="sec-title fade-up">Join Our Mission</h2>
+      <p class="sec-sub fade-up">Step in, stand out, and create impact. Every volunteer makes us stronger.</p>
+
+      <div class="vol-grid">
+
+        <!-- Why Volunteer -->
+        <div class="vol-why fade-up">
+          <div class="why-item">
+            <div class="why-ico">🌍</div>
+            <div class="why-text">
+              <strong>Nationwide Network</strong>
+              <span>Join 200+ volunteers working across 28 states of India</span>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-ico">🏅</div>
+            <div class="why-text">
+              <strong>Certified Experience</strong>
+              <span>Get certificates, internship letters, and recognition for your contribution</span>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-ico">📈</div>
+            <div class="why-text">
+              <strong>Skill Development</strong>
+              <span>Work in data, research, content writing, digital marketing, social work &amp; more</span>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-ico">❤️</div>
+            <div class="why-text">
+              <strong>Real Impact</strong>
+              <span>Every hour you give directly touches lives — in education, food, or the environment</span>
+            </div>
+          </div>
+          <a href="https://forms.gle/AB4c1hLaDDmtrKGU7" target="_blank" class="btn-white vol-official-btn">
+            Apply via Google Form →
+          </a>
+        </div>
+
+        <!-- Quick Interest Form -->
+        <div class="vol-form fade-up">
+          <h3 class="vol-form-title">Quick Interest Form</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vName">Full Name *</label>
+              <input type="text" id="vName" placeholder="Your full name" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="vEmail">Email *</label>
+              <input type="email" id="vEmail" placeholder="your@email.com" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vPhone">Phone</label>
+              <input type="tel" id="vPhone" placeholder="+91 XXXXX XXXXX" autocomplete="tel" />
+            </div>
+            <div class="form-group">
+              <label for="vCity">City / State</label>
+              <input type="text" id="vCity" placeholder="Mumbai, Maharashtra" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="vInterest">Area of Interest *</label>
+            <select id="vInterest">
+              <option value="">Select a project...</option>
+              <option>BachpanSala – Education</option>
+              <option>Sewa – Food &amp; Clothing</option>
+              <option>Udaan – Women Empowerment</option>
+              <option>Jeev – Animal Welfare</option>
+              <option>Prakriti – Environment</option>
+              <option>Vikas – Skill Development</option>
+              <option>Content Writing / Digital Marketing</option>
+              <option>Any / Open to All</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="vMsg">Why do you want to volunteer?</label>
+            <textarea id="vMsg" placeholder="Tell us a bit about yourself and your motivation..."></textarea>
+          </div>
+
+          <button class="form-submit" onclick="submitForm()">🚀 Submit Interest</button>
+          <div class="form-msg" id="formMsg" role="alert"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       CONTACT SECTION
+  ════════════════════════════════════════════════ -->
+  <section class="contact-section" id="contact" aria-label="Contact information">
+    <div class="container">
+      <p class="sec-label fade-up">Get In Touch</p>
+      <h2 class="sec-title fade-up">We'd Love to Hear From You</h2>
+      <p class="sec-sub fade-up">Whether you want to volunteer, donate, or collaborate — reach out and let's make a difference together.</p>
+
+      <div class="contact-grid">
+
+        <!-- Contact Details -->
+        <div class="fade-up">
+          <div class="contact-card">
+            <div class="contact-ico">📍</div>
+            <div class="contact-info">
+              <strong>Address</strong>
+              <span>Ward No. 5, Gram Post, Sipat Ujwal Nagar,<br />Bilaspur, Chhattisgarh – 495555</span>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-ico">📧</div>
+            <div class="contact-info">
+              <strong>Email</strong>
+              <a href="mailto:support@inamigosfoundation.org.in">support@inamigosfoundation.org.in</a><br />
+              <a href="mailto:inamigosfoundation@gmail.com">inamigosfoundation@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-ico">📞</div>
+            <div class="contact-info">
+              <strong>Phone</strong>
+              <a href="tel:+916267309902">+91 626 730 9902</a>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="social-row">
+            <a href="https://www.facebook.com/inamigos.inamigos" target="_blank" class="social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+              Facebook
+            </a>
+            <a href="https://www.instagram.com/inamigos/" target="_blank" class="social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              Instagram
+            </a>
+            <a href="https://www.inamigosfoundation.org.in" target="_blank" class="social-btn">🌐 Website</a>
+          </div>
+        </div>
+
+        <!-- Google Map Embed -->
+        <div class="fade-up">
+          <iframe
+            class="map-embed"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14875.5!2d82.099!3d22.099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2815f2a4e51b75%3A0x1e3a9a748e609d30!2sSipat%2C+Chhattisgarh!5e0!3m2!1sen!2sin!4v1"
+            allowfullscreen=""
+            loading="lazy"
+            title="InAmigos Foundation – Bilaspur, Chhattisgarh"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       CALL TO ACTION BANNER
+  ════════════════════════════════════════════════ -->
+  <section class="cta-section" aria-label="Call to action">
+    <h2>Be the Change.<br />Join the Movement.</h2>
+    <p>Together, we create a more inclusive, compassionate, and empowered society.<br />Every contribution — big or small — creates lasting impact.</p>
+    <div class="cta-btns">
+      <a href="https://rzp.io/l/kWQ87HP"                              target="_blank" class="btn-amber">💛 Donate Today</a>
+      <a href="https://forms.gle/AB4c1hLaDDmtrKGU7"                   target="_blank" class="btn-outline-w">🤝 Volunteer With Us</a>
+      <a href="https://www.inamigosfoundation.org.in/became-volunteer" target="_blank" class="btn-outline-w">🚀 Join InAmigos</a>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+
+      <!-- Brand -->
+      <div>
+        <span class="footer-brand-text">In<span>Amigos</span> Foundation</span>
+        <p class="footer-about">
+          A Section 8 registered non-profit empowering lives across India through education,
+          food, women empowerment, animal welfare, and environmental conservation. Founded 2020.
+        </p>
+        <p class="footer-contact-mini">
+          📧 support@inamigosfoundation.org.in<br />
+          📞 +91 626 730 9902<br />
+          📍 Bilaspur, Chhattisgarh – 495555
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#projects">Our Projects</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Projects -->
+      <div>
+        <h5>Our Projects</h5>
+        <ul>
+          <li><a href="https://www.inamigosfoundation.org.in/causes" target="_blank">BachpanSala</a></li>
+          <li><a href="https://www.inamigosfoundation.org.in/causes" target="_blank">Sewa</a></li>
+          <li><a href="https://www.inamigosfoundation.org.in/causes" target="_blank">Udaan</a></li>
+          <li><a href="https://www.inamigosfoundation.org.in/causes" target="_blank">Jeev</a></li>
+          <li><a href="https://www.inamigosfoundation.org.in/causes" target="_blank">Prakriti</a></li>
+          <li><a href="https://www.inamigosfoundation.org.in/causes" target="_blank">Vikas</a></li>
+        </ul>
+      </div>
+
+      <!-- Get Involved -->
+      <div>
+        <h5>Get Involved</h5>
+        <ul>
+          <li><a href="https://rzp.io/l/kWQ87HP"                              target="_blank">Donate Now</a></li>
+          <li><a href="https://forms.gle/AB4c1hLaDDmtrKGU7"                   target="_blank">Volunteer</a></li>
+          <li><a href="https://www.inamigosfoundation.org.in/blog"            target="_blank">Blog</a></li>
+          <li><a href="https://www.facebook.com/inamigos.inamigos"            target="_blank">Facebook</a></li>
+          <li><a href="https://www.instagram.com/inamigos/"                   target="_blank">Instagram</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 InAmigos Foundation. All Rights Reserved.</span>
+      <span>Content sourced from <a href="https://www.inamigosfoundation.org.in" target="_blank">inamigosfoundation.org.in</a></span>
+    </div>
+  </footer>
+
+
+  <!-- ★ IMAGES, DATA & JAVASCRIPT (Section 3 — Logic & Assets) -->
+  <script src="images.js"></script>
+
+</body>
+</html>
